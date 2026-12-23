@@ -1,0 +1,267 @@
+import { ASTRONOMY } from '@/features/seasons/data/constants';
+import type { CameraPresetId, Hemisphere, VisualizationToggles } from '@/features/seasons/types';
+
+export interface DocumentaryScene {
+  id: string;
+  sceneNumber: number;
+  title: string;
+  shortTitle: string;
+  durationSec: number;
+  narration: string;
+  captionNote?: string;
+  dayOfYear?: number;
+  animateOrbit?: boolean;
+  orbitSpeed?: number;
+  earthSpinning: boolean;
+  cameraPreset: CameraPresetId;
+  hemisphere?: Hemisphere | null;
+  highlightLine?: 'equator' | 'cancer' | 'capricorn' | 'arctic' | 'antarctic' | null;
+  toggles: Partial<VisualizationToggles>;
+}
+
+/**
+ * Original natural-history documentary script for "Why Do Seasons Change?"
+ * Tone: warm, calm, measured, authoritative, curious — original voice direction
+ * (never cloned or impersonated). Every astronomical claim matches EarthLab's live model.
+ */
+export const SEASONS_DOCUMENTARY_SCENES: DocumentaryScene[] = [
+  {
+    id: 'earth-from-space',
+    sceneNumber: 1,
+    title: 'Earth from Space',
+    shortTitle: 'Earth',
+    durationSec: 13,
+    narration:
+      'Suspended in the vast silence of space, our planet turns slowly beneath a whisper-thin veil of blue air. From out here, its deserts, oceans, and drifting cloud systems appear remarkably fragile. Yet hidden in the quiet geometry of its motion lies the reason our world changes with every passing season.',
+    captionNote: 'NASA Blue Marble & Black Marble · Atmospheric Rayleigh scattering',
+    dayOfYear: ASTRONOMY.MAR_EQUINOX_DAY,
+    earthSpinning: true,
+    cameraPreset: 'earth-closeup',
+    highlightLine: null,
+    toggles: {
+      showAxis: false,
+      showOrbit: false,
+      showOrbitalPlane: false,
+      showEquatorialPlane: false,
+      showSunlightRays: false,
+      showEquator: false,
+      showTropicCancer: false,
+      showTropicCapricorn: false,
+      showArcticCircle: false,
+      showAntarcticCircle: false,
+      showClouds: true,
+      showCityLights: true,
+      showAtmosphere: true,
+      showLabels: false,
+    },
+  },
+  {
+    id: 'earths-rotation',
+    sceneNumber: 2,
+    title: "Earth's Rotation",
+    shortTitle: 'Rotation',
+    durationSec: 14,
+    narration:
+      'Earth spins once upon an imaginary rod running from the North Pole to the South Pole. Every twenty-three hours and fifty-six minutes, it completes one full turn against the distant stars. This steady rotation sweeps each continent across day and night — distinct from its much longer journey around the Sun.',
+    captionNote: 'Sidereal rotation: 23h 56m 04s · Drives day and night',
+    dayOfYear: ASTRONOMY.MAR_EQUINOX_DAY,
+    earthSpinning: true,
+    cameraPreset: 'earth-closeup',
+    highlightLine: 'equator',
+    toggles: {
+      showAxis: true,
+      showEquator: true,
+      showTropicCancer: false,
+      showTropicCapricorn: false,
+      showArcticCircle: false,
+      showAntarcticCircle: false,
+      showOrbitalPlane: false,
+      showEquatorialPlane: false,
+      showSunlightRays: false,
+      showLabels: true,
+      showClouds: true,
+      showCityLights: true,
+      showAtmosphere: true,
+    },
+  },
+  {
+    id: 'axial-tilt',
+    sceneNumber: 3,
+    title: 'Axial Tilt — 23.44°',
+    shortTitle: 'Axial Tilt',
+    durationSec: 15,
+    narration:
+      'Here is the crucial clue. Earth does not stand upright relative to the flat plane of its orbit. Its rotational axis leans by twenty-three point four four degrees. Notice how the golden equatorial plane slices across the blue orbital plane. That modest, enduring tilt is what makes the seasons possible.',
+    captionNote: 'Obliquity: 23.44° between Equatorial Plane & Orbital Plane',
+    dayOfYear: ASTRONOMY.JUN_SOLSTICE_DAY,
+    earthSpinning: true,
+    cameraPreset: 'side-profile',
+    highlightLine: 'equator',
+    toggles: {
+      showAxis: true,
+      showEquator: true,
+      showOrbitalPlane: true,
+      showEquatorialPlane: true,
+      showOrbit: true,
+      showSunlightRays: false,
+      showTropicCancer: false,
+      showTropicCapricorn: false,
+      showArcticCircle: false,
+      showAntarcticCircle: false,
+      showLabels: true,
+      showClouds: true,
+      showCityLights: true,
+      showAtmosphere: true,
+    },
+  },
+  {
+    id: 'the-sun',
+    sceneNumber: 4,
+    title: 'The Sun & Terminator',
+    shortTitle: 'The Sun',
+    durationSec: 14,
+    narration:
+      'Across a hundred and fifty million kilometres of empty space arrives the light of our star. Parallel rays illuminate one half of the globe while the other rests in shadow. Along the delicate amber seam of twilight, dawn breaks to the east and cities across the dark hemisphere begin to glow.',
+    captionNote: 'Solar illumination controls the moving dawn/dusk terminator',
+    dayOfYear: ASTRONOMY.JUN_SOLSTICE_DAY,
+    earthSpinning: true,
+    cameraPreset: 'sun-perspective',
+    highlightLine: null,
+    toggles: {
+      showAxis: true,
+      showSunlightRays: true,
+      showOrbit: true,
+      showOrbitalPlane: false,
+      showEquatorialPlane: false,
+      showEquator: true,
+      showTropicCancer: false,
+      showTropicCapricorn: false,
+      showArcticCircle: false,
+      showAntarcticCircle: false,
+      showLabels: true,
+      showClouds: true,
+      showCityLights: true,
+      showAtmosphere: true,
+    },
+  },
+  {
+    id: 'earths-orbit',
+    sceneNumber: 5,
+    title: "Earth's Annual Orbit",
+    shortTitle: 'Orbit',
+    durationSec: 16,
+    narration:
+      'Stepping back, we can witness Earth’s grand annual revolution around the Sun — one full circuit every three hundred and sixty-five point two four days. Watch the rotational axis carefully. It does not swing toward the Sun as we travel. It remains fixed in space, pointing steadfastly toward the same distant stars.',
+    captionNote: 'Tropical year: 365.2422 days · Axis remains fixed in inertial space',
+    animateOrbit: true,
+    orbitSpeed: 28,
+    earthSpinning: true,
+    cameraPreset: 'overview',
+    highlightLine: null,
+    toggles: {
+      showAxis: true,
+      showOrbit: true,
+      showOrbitalPlane: true,
+      showEquatorialPlane: false,
+      showSunlightRays: true,
+      showEquator: true,
+      showLabels: true,
+      showClouds: true,
+      showCityLights: true,
+      showAtmosphere: true,
+    },
+  },
+  {
+    id: 'june-solstice',
+    sceneNumber: 6,
+    title: 'June Solstice',
+    shortTitle: 'June Solstice',
+    durationSec: 16,
+    narration:
+      'Around the twenty-first of June, the North Pole leans most directly toward the Sun. Overhead sunlight settles upon the Tropic of Cancer, twenty-three point four degrees north. Across India, Europe, and North America, days stretch long and warm — while far to the north, the Arctic Circle remains bathed in midnight sun.',
+    captionNote: 'Subsolar point: Tropic of Cancer (23.44°N) · Northern Summer',
+    dayOfYear: ASTRONOMY.JUN_SOLSTICE_DAY,
+    earthSpinning: true,
+    cameraPreset: 'earth-closeup',
+    hemisphere: 'northern',
+    highlightLine: 'cancer',
+    toggles: {
+      showAxis: true,
+      showOrbit: true,
+      showOrbitalPlane: false,
+      showEquatorialPlane: false,
+      showSunlightRays: true,
+      showEquator: true,
+      showTropicCancer: true,
+      showTropicCapricorn: false,
+      showArcticCircle: true,
+      showAntarcticCircle: false,
+      showLabels: true,
+      showClouds: true,
+      showCityLights: true,
+      showAtmosphere: true,
+    },
+  },
+  {
+    id: 'december-solstice',
+    sceneNumber: 7,
+    title: 'December Solstice',
+    shortTitle: 'Dec Solstice',
+    durationSec: 16,
+    narration:
+      'Six months later, around the twenty-first of December, Earth arrives on the opposite side of its orbit. Because the axis never turned, it is now the Southern Hemisphere that tilts toward the Sun. High overhead rays sweep the Tropic of Capricorn, bringing bright summer days to Australia and winter to the northern world.',
+    captionNote: 'Subsolar point: Tropic of Capricorn (23.44°S) · Southern Summer',
+    dayOfYear: ASTRONOMY.DEC_SOLSTICE_DAY,
+    earthSpinning: true,
+    cameraPreset: 'earth-closeup',
+    hemisphere: 'southern',
+    highlightLine: 'capricorn',
+    toggles: {
+      showAxis: true,
+      showOrbit: true,
+      showOrbitalPlane: false,
+      showEquatorialPlane: false,
+      showSunlightRays: true,
+      showEquator: true,
+      showTropicCancer: false,
+      showTropicCapricorn: true,
+      showArcticCircle: false,
+      showAntarcticCircle: true,
+      showLabels: true,
+      showClouds: true,
+      showCityLights: true,
+      showAtmosphere: true,
+    },
+  },
+  {
+    id: 'conclusion',
+    sceneNumber: 8,
+    title: 'Tilt, Not Distance',
+    shortTitle: 'Conclusion',
+    durationSec: 17,
+    narration:
+      'And here lies the most surprising truth of all. Earth is actually closest to the Sun in early January — right in the heart of Northern Hemisphere winter. Our orbit is almost circular. It is the steadfast twenty-three point four four degree lean of our spinning planet that orchestrates every summer, every winter, and the endless rhythm of life upon Earth.',
+    captionNote: 'Perihelion (~Jan 3): 147.1M km · Aphelion (~Jul 4): 152.1M km (e = 0.0167)',
+    animateOrbit: true,
+    orbitSpeed: 18,
+    earthSpinning: true,
+    cameraPreset: 'overview',
+    highlightLine: null,
+    toggles: {
+      showAxis: true,
+      showOrbit: true,
+      showOrbitalPlane: true,
+      showEquatorialPlane: false,
+      showSunlightRays: true,
+      showEquator: true,
+      showTropicCancer: true,
+      showTropicCapricorn: true,
+      showArcticCircle: true,
+      showAntarcticCircle: true,
+      showLabels: true,
+      showClouds: true,
+      showCityLights: true,
+      showAtmosphere: true,
+    },
+  },
+];

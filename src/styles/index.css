@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-space: #050914;
+  --color-space-secondary: #0b1220;
+  --color-surface: #111c2d;
+  --color-surface-hover: #16243a;
+  --color-accent: #55b9f5;
+  --color-accent-soft: #a3d9ff;
+  --color-solar: #f5b955;
+  --color-solar-soft: #ffd992;
+  --color-ink: #f4f7fc;
+  --color-ink-secondary: #a4b1c2;
+  --color-ink-muted: #6f7f96;
+  --color-border-subtle: rgba(163, 217, 255, 0.12);
+  --color-border-strong: rgba(163, 217, 255, 0.24);
+
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #050914;
+    color: #f4f7fc;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: hidden;
+    background-color: #050914;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #55b9f5;
+    outline-offset: 2px;
+  }
+
+  /* Custom restrained range slider */
+  input[type="range"].earthlab-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(163, 217, 255, 0.18);
+    cursor: pointer;
+  }
+
+  input[type="range"].earthlab-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #f4f7fc;
+    border: 2px solid #55b9f5;
+    box-shadow: 0 0 0 3px rgba(85, 185, 245, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input[type="range"].earthlab-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 5px rgba(85, 185, 245, 0.28);
+  }
+
+  input[type="range"].earthlab-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #f4f7fc;
+    border: 2px solid #55b9f5;
+    box-shadow: 0 0 0 3px rgba(85, 185, 245, 0.18);
+  }
+}
+
+/* Thin subtle scrollbars for side panels */
+.earthlab-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(163, 217, 255, 0.2) transparent;
+}
+
+.earthlab-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.earthlab-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.earthlab-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(163, 217, 255, 0.2);
+  border-radius: 9999px;
+}
+
+.earthlab-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(163, 217, 255, 0.35);
+}
+
+/* Subtle scientific grid backdrop used sparingly */
+.scientific-grid {
+  background-image:
+    linear-gradient(to right, rgba(163, 217, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(163, 217, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
